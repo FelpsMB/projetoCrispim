@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Orçamentos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .menu-card { cursor: pointer; transition: 0.3s; }
+        .menu-card:hover { transform: scale(1.05); background-color: #f8f9fa; }
+        a { text-decoration: none; color: inherit; }
+    </style>
+</head>
+<body class="container mt-5 text-center">
+    
+    <h1 class="mb-5">Sistema de Gestão</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-4 mb-3">
+            <a href="/clientes/listar">
+                <div class="card menu-card p-4 border-primary">
+                    <div class="card-body">
+                        <h2 class="text-primary">👥 Clientes</h2>
+                        <p>Cadastrar e Listar Clientes</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="/orcamentos/listar">
+                <div class="card menu-card p-4 border-success">
+                    <div class="card-body">
+                        <h2 class="text-success">💰 Orçamentos</h2>
+                        <p>Criar Orçamentos e Relatórios</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <footer class="mt-5 text-muted">
+        <p>Desenvolvimento Web - Trabalho Final</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+package com.finan.orcamento.controller;
+
+import com.finan.orcamento.model.UsuarioModel;
+import com.finan.orcamento.repositories.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
+public class LoginController {
+
+    @Autowired
+    private UsuarioRepository repository;
+
+    @GetMapping("/login")
+    public String telaLogin() {
+        return "login"; 
+    }
+
+    @PostMapping("/logar")
+    public String logar(UsuarioModel usuario, Model model) {
+        UsuarioModel usuarioBanco = repository.findByCpf(usuario.getCpf());
+
+        if (usuarioBanco != null && usuarioBanco.getSenha().equals(usuario.getSenha())) {
+            return "redirect:/";
+        }
+        
+        model.addAttribute("erro", "CPF ou Senha inválidos ❌");
+        return "login"; 
+    }
+
+    @GetMapping("/usuario/cadastrar")
+    public String telaCadastro(Model model) {
+        model.addAttribute("usuario", new UsuarioModel());
+        return "usuario_cadastro";
+    }
+
+    @PostMapping("/usuario/salvar")
+    public String salvarUsuario(UsuarioModel usuario) {
+        repository.save(usuario);
+        return "redirect:/login"; 
+    }
+}
